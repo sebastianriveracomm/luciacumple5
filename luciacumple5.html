@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Confirmación de asistencia - Lucía cumple 5</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #ff7ab5;
+      --primary-dark: #e05f98;
+      --accent: #ffd66b;
+      --bg: #fef6ff;
+      --card-bg: #ffffff;
+      --text: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe4f4 0, #fef6ff 40%, #ffe9c6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      padding: 26px 22px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 18px;
+      border-radius: 4px;
+      opacity: 0.7;
+    }
+
+    .c1 { background: var(--primary); top: 8%; left: 6%; transform: rotate(-18deg); }
+    .c2 { background: var(--accent); top: 18%; right: 10%; transform: rotate(22deg); }
+    .c3 { background: #7dd3fc; bottom: 12%; left: 14%; transform: rotate(-10deg); }
+    .c4 { background: #a7f3d0; bottom: 18%; right: 6%; transform: rotate(15deg); }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 122, 181, 0.12);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #1f2933;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .info {
+      margin: 16px 0 18px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 16px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      border: 1px dashed rgba(255, 122, 181, 0.4);
+    }
+
+    .info strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s, transform 0.05s;
+      background: #fdfdfd;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(255, 122, 181, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .helper {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+      max-height: 140px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row .field {
+      flex: 1;
+    }
+
+    .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    button[type="submit"] {
+      margin-top: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 22px rgba(224, 95, 152, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(224, 95, 152, 0.55);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 14px rgba(224, 95, 152, 0.45);
+    }
+
+    .button-icon {
+      font-size: 1rem;
+    }
+
+    .confirmation {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      color: #059669;
+      font-weight: 500;
+    }
+
+    .confirmation.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 16px 22px;
+        border-radius: 20px;
+      }
+
+      .title {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Confeti decorativo -->
+    <div class="confetti c1"></div>
+    <div class="confetti c2"></div>
+    <div class="confetti c3"></div>
+    <div class="confetti c4"></div>
+
+    <header class="header">
+      <div class="badge">Fiesta de cumpleaños 🎉</div>
+      <h1 class="title">Lucía cumple 5</h1>
+      <p class="subtitle">Por favor confirma tu asistencia completando este formulario.</p>
+    </header>
+
+    <section class="info">
+      <strong>Detalles del evento</strong>
+      📅 Jueves, 18 de diciembre de 2025, 2:30 p.m.<br />
+      📍 Edificio Allegro - Calle 146 # 12a-27 Salón Social<br />
+      🎂 Tema: Fiesta de cumpleaños de Lucía
+    </section>
+
+    <!-- Envío a los dos correos -->
+    <form
+      id="rsvp-form"
+      action="mailto:sebastianriveracomm@gmail.com,paolaflutist@gmail.com"
+      method="POST"
+      enctype="text/plain"
+      onsubmit="return manejarEnvio();"
+    >
+      <div class="field">
+        <label for="nombre">Nombre del invitado<span class="required">*</span></label>
+        <input type="text" id="nombre" name="Nombre" placeholder="Escribe tu nombre" required />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="asistencia">¿Asistirás?<span class="required">*</span></label>
+          <select id="asistencia" name="Asistencia" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="Sí, asistiré">✅ Sí, asistiré</option>
+            <option value="No podré asistir">❌ No podré asistir</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="acompanantes">Número de acompañantes</label>
+          <input
+            type="number"
+            id="acompanantes"
+            name="Número de acompañantes"
+            min="0"
+            max="10"
+            placeholder="0"
+          />
+          <div class="helper">Además del invitado principal</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contacto">Correo o celular de contacto</label>
+        <input
+          type="text"
+          id="contacto"
+          name="Contacto"
+          placeholder="Opcional, por si necesitamos escribirte"
+        />
+      </div>
+
+      <div class="field">
+        <label for="mensaje">Mensaje para Lucía</label>
+        <textarea
+          id="mensaje"
+          name="Mensaje"
+          placeholder="Ej: ¡Estamos felices de celebrar con ustedes!"
+        ></textarea>
+      </div>
+
+      <button type="submit">
+        <span class="button-icon">🎈</span>
+        Enviar confirmación
+      </button>
+
+      <div id="mensaje-confirmacion" class="confirmation">
+        ¡Gracias! Tu confirmación se abrirá en tu app de correo para ser enviada. 💌
+      </div>
+    </form>
+
+    <p class="footer-note">
+      Si tienes alguna duda, puedes escribirnos a los correos de los anfitriones.
+    </p>
+  </div>
+
+  <script>
+    function manejarEnvio() {
+      const selectAsistencia = document.getElementById("asistencia");
+      if (!selectAsistencia.value) {
+        alert("Por favor indica si asistirás o no. 😊");
+        return false;
+      }
+
+      const mensaje = document.getElementById("mensaje-confirmacion");
+      mensaje.classList.add("visible");
+
+      return true; // permite que se abra la app de correo
+    }
+  </script>
+</body>
+</html>
